@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manage Books</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body { background: #f5f5f5; }
+    .box {
+        background: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        margin-top: 30px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .btn-edit { color: #0d6efd; margin-right: 10px; }
+    .btn-return { color: #198754; margin-right: 10px; }
+    .btn-delete { color: #dc3545; background: none; border: none; }
+</style>
+</head>
+
+<body>
+
+<div class="container box">
+
+    <!-- Simulated Admin -->
+    <script>
+        const adminName = "Admin John";
+
+        const books = [
+            { BookID: 1, Title: "1984", Author: "George Orwell", Publisher: "Penguin", Language: "English", Category: "Fiction", BorrowID: null },
+            { BookID: 2, Title: "The Hobbit", Author: "J.R.R. Tolkien", Publisher: "HarperCollins", Language: "English", Category: "Fantasy", BorrowID: 55 },
+            { BookID: 3, Title: "Sapiens", Author: "Yuval Noah Harari", Publisher: "Vintage", Language: "English", Category: "History", BorrowID: null },
+            { BookID: 4, Title: "Atomic Habits", Author: "James Clear", Publisher: "Penguin", Language: "English", Category: "Self-help", BorrowID: 72 }
+        ];
+    </script>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>Welcome Admin, <span id="adminName"></span></h3>
+        <a href="logout.html" class="btn btn-light btn-sm">Logout</a>
+    </div>
+
+    <a href="addbook.html" class="btn btn-primary btn-sm mb-3">Add New Book</a>
+
+    <div id="alertBox"></div>
+
+    <!-- Search Bar -->
+    <input type="text" id="searchBox" class="form-control mb-3" placeholder="Search books by title, author, or category">
+
+    <!-- Books Table -->
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>BookID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Publisher</th>
+                <th>Language</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th style="width: 180px;">Actions</th>
+            </tr>
+        </thead>
+        <tbody id="booksTable"></tbody>
+    </table>
+
+</div>
+
+<script>
+// Load admin name
+document.getElementById("adminName").textContent = adminName;
+
+// Render books
+function renderBooks(filter = "") {
+    const table = document.getElementById("booksTable");
+    table.innerHTML = "";
+
+    books
+        .filter(b =>
+            b.Title.toLowerCase().includes(filter) ||
+            b.Author.toLowerCase().includes(filter) ||
+            b.Category.toLowerCase().includes(filter)
+        )
+        .forEach(book => {
+            const status = book.BorrowID ? 
+                "<span style='color:red;'>Borrowed</span>" :
+                "<span style='color:green;'>Available</span>";
+
+            const returnBtn = book.BorrowID ?
+                `<a class="btn-return" href="adminreturn.html?borrowid=${book.BorrowID}">Return</a>` :
+                "";
+
+            table.innerHTML += `
+                <tr>
+                    <td>${book.BookID}</td>
+                    <td>${book.Title}</td>
+                    <td>${book.Author}</td>
+                    <td>${book.Publisher}</td>
+                    <td>${book.Language}</td>
+                    <td>${book.Category}</td>
+                    <td>${status}</td>
+                    <td>
+                        <a class="btn-edit" href="editbook.html?id=${book.BookID}">Edit</a>
+                        ${returnBtn}
+                        <button class="btn-delete" onclick="deleteBook(${book.BookID})">Delete</button>
+                    </td>
+                </tr>
+            `;
+        });
+}
+
+// Delete simulation
+function deleteBook(id) {
+    if (!confirm("Are you sure you want to delete this book?")) return;
+
+    showAlert("Book deleted successfully. (Simulated)", "success");
+
+    // Remove from simulated list
+    const index = books.findIndex(b => b.BookID === id);
+    if (index !== -1) books.splice(index, 1);
+
+    renderBooks();
+}
+
+// Search functionality
+document.getElementById("searchBox").addEventListener("input", function() {
+    renderBooks(this.value.toLowerCase());
+});
+
+// Alert function
+function showAlert(message, type) {
+    document.getElementById("alertBox").innerHTML =
+        `<div class="alert alert-${type}">${message}</div>`;
+}
+
+// Initial load
+renderBooks();
+</script>
+
+</body>
+</html>

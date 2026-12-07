@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Book</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .addbook-card {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 25px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    #addBookMessage {
+      font-weight: bold;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header"></div>
+
+    <!-- HELP SYSTEM -->
+    <div id="helpContainer"></div>
+
+<main>
+
+  <div class="addbook-card">
+    <h3>Add New Book</h3>
+
+    <form id="addBookForm" class="row g-3 mt-2">
+
+      <div class="col-md-6">
+        <label class="form-label">Book Title</label>
+        <input type="text" id="title" class="form-control" placeholder="Enter book title">
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Author</label>
+        <input type="text" id="author" class="form-control" placeholder="Enter author name">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Publisher</label>
+        <input type="text" id="publisher" class="form-control" placeholder="Enter publisher">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Category</label>
+        <select id="category" class="form-select">
+          <option>Fiction</option>
+          <option>Technology</option>
+          <option>Science</option>
+          <option>History</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Language</label>
+        <select id="language" class="form-select">
+          <option>English</option>
+          <option>German</option>
+          <option>Mandarin</option>
+          <option>Japanese</option>
+          <option>Russian</option>
+          <option>French</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="col-md-12">
+        <button type="submit" class="btn btn-success w-100 mt-2">Add Book</button>
+      </div>
+
+    </form>
+
+    <div id="addBookMessage"></div>
+
+    <div class="text-center mt-3">
+      <a href="admindashboard.html" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+
+  </div>
+
+</main>
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+    <!-- JS LOADERS -->
+    <script src="header.js"></script>
+    <script src="helploader.js"></script>
+    <script src="footer.js"></script>
+
+    <!-- Help Logic -->
+    <script src="help.js"></script>
+
+<script>
+  // Simulated add-book processing (HTML cannot insert into DB)
+  document.getElementById("addBookForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const title = document.getElementById("title").value.trim();
+      const author = document.getElementById("author").value.trim();
+      const publisher = document.getElementById("publisher").value.trim();
+      const category = document.getElementById("category").value.trim();
+      const language = document.getElementById("language").value.trim();
+
+      const msg = document.getElementById("addBookMessage");
+      msg.style.color = "red";
+      msg.textContent = "";
+
+      // Validations
+      if (title === "") {
+          msg.textContent = "Book title is required";
+          return;
+      }
+      if (author === "") {
+          msg.textContent = "Author name is required";
+          return;
+      }
+      if (publisher === "") {
+          msg.textContent = "Publisher is required";
+          return;
+      }
+
+      // Simulated success
+      msg.style.color = "green";
+      msg.textContent = "Book added successfully! (HTML simulation)";
+
+      // Clear form
+      document.getElementById("addBookForm").reset();
+  });
+</script>
+
+</body>
+</html>

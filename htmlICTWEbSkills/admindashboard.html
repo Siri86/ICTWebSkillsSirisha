@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .action-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .table-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .admin-header {
+      background: #343a40;
+      color: white;
+      padding: 15px 0;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header"></div>
+
+    <!-- HELP SYSTEM -->
+    <div id="helpContainer"></div>
+
+<main>
+
+<header class="admin-header">
+  <div class="container d-flex justify-content-between align-items-center">
+    <h3>Welcome Admin</h3>
+    <a href="logout-success.html" class="btn btn-light btn-sm">Logout</a>
+  </div>
+</header>
+
+<div class="container my-4">
+
+  <!-- ACTION BUTTONS -->
+  <div class="row mb-4">
+
+    <div class="col-md-3 mb-3">
+      <div class="action-card">
+        <h5>Add Book</h5>
+        <a href="#addBookForm" class="btn btn-primary btn-sm mt-2">Book</a>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="action-card">
+        <h5>Edit Book</h5>
+        <a href="#booksTable" class="btn btn-warning btn-sm mt-2">Edit</a>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="action-card">
+        <h5>Delete Book</h5>
+        <a href="deletebook.html" class="btn btn-danger btn-sm mt-2">Delete</a>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+      <div class="action-card">
+        <h5>Return Book</h5>
+        <a href="returnbook.html" class="btn btn-info btn-sm text-white mt-2">Return Book</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ADD BOOK FORM -->
+  <div id="addBookForm" class="table-box mb-4">
+    <h5>Add New Book</h5>
+
+    <form id="addBookHTMLForm" class="row g-3 mt-2">
+
+      <div class="col-md-6">
+        <label class="form-label">Book Title</label>
+        <input type="text" id="bookTitle" class="form-control" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label">Author</label>
+        <input type="text" id="bookAuthor" class="form-control" required>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Publisher</label>
+        <input type="text" id="bookPublisher" class="form-control" required>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Category</label>
+        <select id="bookCategory" class="form-select">
+          <option>Fiction</option>
+          <option>Technology</option>
+          <option>Science</option>
+          <option>History</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Language</label>
+        <select id="bookLanguage" class="form-select">
+          <option>English</option>
+          <option>German</option>
+          <option>Mandarin</option>
+          <option>Japanese</option>
+          <option>Russian</option>
+          <option>French</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="col-md-12">
+        <button class="btn btn-success w-100 mt-2">Add Book</button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- BOOKS TABLE -->
+  <div id="booksTable" class="table-box">
+    <h5>All Books</h5>
+
+    <table class="table table-striped mt-3">
+      <thead class="table-dark">
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Publisher</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="booksList">
+        <tr>
+          <td>Sample Book</td>
+          <td>John Doe</td>
+          <td>ABC Publishers</td>
+          <td>
+            <a href="editbook.html" class="btn btn-warning btn-sm">Edit</a>
+            <button class="btn btn-danger btn-sm">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+</main>
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+    <!-- JS LOADERS -->
+    <script src="header.js"></script>
+    <script src="helploader.js"></script>
+    <script src="footer.js"></script>
+
+    <!-- Help Logic -->
+    <script src="help.js"></script>
+
+    <!-- Your main JS -->
+    <script src="script.js"></script>
+
+</body>
+</html>

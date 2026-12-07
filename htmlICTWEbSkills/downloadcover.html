@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Download Book Covers</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body { background: #f5f5f5; }
+    .box {
+        background: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        margin-top: 40px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .log-line { font-size: 15px; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="box">
+
+        <h3 class="mb-3">Download Book Covers (Simulated)</h3>
+
+        <p class="text-muted">
+            This HTML page simulates the PHP script that downloads book cover images  
+            into <strong>uploads/books/</strong>.  
+            No real downloading happens here.
+        </p>
+
+        <button class="btn btn-primary w-100 mb-3" onclick="startDownload()">Start Simulation</button>
+
+        <div id="log"></div>
+
+    </div>
+</div>
+
+<script>
+const books = {
+    "https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg": "the-great-gatsby.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg": "to-kill-a-mockingbird.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg": "1984.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg": "pride-and-prejudice.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780547928227-L.jpg": "the-hobbit.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780316769488-L.jpg": "the-catcher-in-the-rye.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780061122415-L.jpg": "the-alchemist.jpg",
+    "https://covers.openlibrary.org/b/isbn/9781594631931-L.jpg": "the-kite-runner.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780156027328-L.jpg": "life-of-pi.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780375842207-L.jpg": "the-book-thief.jpg",
+
+    "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg": "sapiens.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780399590504-L.jpg": "educated.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg": "atomic-habits.jpg",
+    "https://covers.openlibrary.org/b/isbn/9781524763138-L.jpg": "becoming.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780812981605-L.jpg": "the-power-of-habit.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780316017930-L.jpg": "outliers.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780374533557-L.jpg": "thinking-fast-and-slow.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780307352156-L.jpg": "quiet.jpg",
+    "https://covers.openlibrary.org/b/isbn/9781400052189-L.jpg": "the-immortal-life-of-henrietta-lacks.jpg",
+    "https://covers.openlibrary.org/b/isbn/9781476728742-L.jpg": "the-wright-brothers.jpg",
+
+    "https://covers.openlibrary.org/b/isbn/9780199601080-L.jpg": "concise-oxford-english-dictionary.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780877798095-L.jpg": "merriam-webster-collegiate-dictionary.jpg",
+    "https://covers.openlibrary.org/b/isbn/9781593392925-L.jpg": "encyclopedia-britannica-concise.jpg",
+    "https://covers.openlibrary.org/b/isbn/9781600572004-L.jpg": "world-almanac-book-of-facts.jpg",
+    "https://covers.openlibrary.org/b/isbn/9781426216602-L.jpg": "national-geographic-atlas.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780061990038-L.jpg": "rogets-thesaurus.jpg",
+    "https://covers.openlibrary.org/b/isbn/9781913484002-L.jpg": "guinness-world-records.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780226287058-L.jpg": "chicago-manual-of-style.jpg",
+    "https://covers.openlibrary.org/b/isbn/9781108439510-L.jpg": "cambridge-advanced-learners-dictionary.jpg",
+    "https://covers.openlibrary.org/b/isbn/9780205309023-L.jpg": "the-elements-of-style.jpg"
+};
+
+function startDownload() {
+    const log = document.getElementById("log");
+    log.innerHTML = "<h5>Downloading Book Covers...</h5>";
+
+    Object.entries(books).forEach(([url, filename], index) => {
+        setTimeout(() => {
+            const status = Math.random() > 0.1 ? "✔ Downloaded" : "❌ Failed";
+            log.innerHTML += `<div class="log-line">${status}: ${filename}</div>`;
+        }, index * 200);
+    });
+
+    setTimeout(() => {
+        log.innerHTML += "<br><strong>Done!</strong>";
+    }, Object.keys(books).length * 200 + 300);
+}
+</script>
+
+</body>
+</html>

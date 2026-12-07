@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Borrow Process</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .borrow-card {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 30px;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .loading-icon {
+      font-size: 50px;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+    #borrowProcessMessage {
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header"></div>
+
+    <!-- HELP SYSTEM -->
+    <div id="helpContainer"></div>
+
+<main>
+
+    <div class="borrow-card">
+        <div class="loading-icon">⏳</div>
+        <h3>Processing Borrow Request...</h3>
+        <p class="lead">Please wait while we verify your request.</p>
+
+        <div id="borrowProcessMessage"></div>
+    </div>
+
+</main>
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+    <!-- JS LOADERS -->
+    <script src="header.js"></script>
+    <script src="helploader.js"></script>
+    <script src="footer.js"></script>
+    <script src="help.js"></script>
+
+<script>
+    // Simulated borrow process (HTML cannot access DB)
+    setTimeout(() => {
+        const msg = document.getElementById("borrowProcessMessage");
+
+        // Get book ID from URL
+        const params = new URLSearchParams(window.location.search);
+        const bookID = params.get("bookid");
+
+        // Validate book ID
+        if (!bookID || isNaN(bookID)) {
+            msg.style.color = "red";
+            msg.textContent = "Invalid book.";
+            setTimeout(() => {
+                window.location.href = "borrow.html";
+            }, 2000);
+            return;
+        }
+
+        // Simulated check: book #3 is already borrowed
+        const alreadyBorrowed = (bookID === "3");
+
+        if (alreadyBorrowed) {
+            msg.style.color = "red";
+            msg.textContent = "Book already borrowed.";
+            setTimeout(() => {
+                window.location.href = "borrow.html";
+            }, 2500);
+            return;
+        }
+
+        // Simulated borrow success
+        const today = new Date();
+        const dueDate = new Date(today.getTime() + 21 * 24 * 60 * 60 * 1000);
+
+        const formattedDue =
+            dueDate.getFullYear() + "-" +
+            String(dueDate.getMonth() + 1).padStart(2, "0") + "-" +
+            String(dueDate.getDate()).padStart(2, "0");
+
+        msg.style.color = "green";
+        msg.textContent = "Book borrowed successfully! Due on " + formattedDue;
+
+        setTimeout(() => {
+            window.location.href = "borrow.html";
+        }, 3000);
+
+    }, 1500);
+</script>
+
+</body>
+</html>

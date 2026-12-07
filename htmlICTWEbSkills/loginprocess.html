@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Processing Admin Login</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .process-card {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 30px;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .loading-icon {
+      font-size: 50px;
+      color: #007bff;
+      margin-bottom: 20px;
+    }
+    #adminProcessMessage {
+      font-weight: bold;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header"></div>
+
+    <!-- HELP SYSTEM -->
+    <div id="helpContainer"></div>
+
+<main>
+
+    <div class="process-card">
+        <div class="loading-icon">⏳</div>
+        <h3>Checking Admin Credentials...</h3>
+        <p class="lead">Please wait while we verify your login details.</p>
+
+        <div id="adminProcessMessage"></div>
+    </div>
+
+</main>
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+    <!-- JS LOADERS -->
+    <script src="header.js"></script>
+    <script src="helploader.js"></script>
+    <script src="footer.js"></script>
+
+    <!-- Help Logic -->
+    <script src="help.js"></script>
+
+<script>
+    // Simulated login processing (HTML cannot check database)
+    setTimeout(() => {
+        const msg = document.getElementById("adminProcessMessage");
+
+        // Retrieve email + password from URL (if passed)
+        const params = new URLSearchParams(window.location.search);
+        const email = params.get("email");
+        const password = params.get("password");
+
+        // Basic validation simulation
+        if (!email || !password) {
+            msg.style.color = "red";
+            msg.textContent = "Error: Please enter email and password";
+            setTimeout(() => {
+                window.location.href = "adminlogin.html";
+            }, 2000);
+            return;
+        }
+
+        // Simulated admin check
+        if (email.toLowerCase().includes("admin")) {
+            msg.style.color = "green";
+            msg.textContent = "Login successful! Redirecting...";
+            setTimeout(() => {
+                window.location.href = "admindashboard.html";
+            }, 2000);
+        } else {
+            msg.style.color = "red";
+            msg.textContent = "Invalid email or password";
+            setTimeout(() => {
+                window.location.href = "adminlogin.html";
+            }, 2000);
+        }
+
+    }, 1500);
+</script>
+
+</body>
+</html>

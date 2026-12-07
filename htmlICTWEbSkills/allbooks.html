@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Books</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .book-card {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .book-title {
+      font-weight: bold;
+      color: #120a98;
+    }
+    .book-cover {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .no-preview {
+      width: 100%;
+      height: 200px;
+      background: #e9ecef;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header"></div>
+
+    <!-- HELP SYSTEM -->
+    <div id="helpContainer"></div>
+
+<main class="container mt-4">
+
+    <!-- SEARCH BAR -->
+    <div id="book-search" class="search-wrapper d-flex gap-2 mb-4">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search books by title or author...">
+        <button id="searchBtn" class="btn btn-primary">Search</button>
+    </div>
+
+    <!-- CATEGORY NAVIGATION -->
+    <nav class="navbar navbar-expand-lg navbar-white bg-white mb-4">
+        <div class="container">
+            <a href="home.html">Back</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="allbooks.html">All Books</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="allbooks.html?category=Fiction">Fiction</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="allbooks.html?category=Non-fiction">Non‑Fiction</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="allbooks.html?category=Reference">Reference</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE TITLE -->
+    <h2 id="pageTitle" class="mb-4">All Books</h2>
+
+    <!-- BOOK LIST -->
+    <div id="booksContainer" class="row g-4"></div>
+
+</main>
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+    <!-- JS LOADERS -->
+    <script src="header.js"></script>
+    <script src="helploader.js"></script>
+    <script src="footer.js"></script>
+    <script src="help.js"></script>
+    <script src="script.js"></script>
+
+<script>
+/* ============================================================
+   STATIC BOOK DATA (REPLACES DATABASE)
+============================================================ */
+const books = {
+    "Fiction": [
+        { title: "Pride and Prejudice", author: "Jane Austen", publisher: "T. Egerton", language: "English" },
+        { title: "Great Expectations", author: "Charles Dickens", publisher: "Chapman & Hall", language: "English" },
+        { title: "Crime and Punishment", author: "Fyodor Dostoevsky", publisher: "The Russian Messenger", language: "Russian" },
+        { title: "War and Peace", author: "Leo Tolstoy", publisher: "The Russian Messenger", language: "Russian" },
+        { title: "The Great Gatsby", author: "F. Scott Fitzgerald", publisher: "Scribner", language: "English" }
+    ],
+    "Non-fiction": [
+        { title: "Sapiens", author: "Yuval Noah Harari", publisher: "Harper", language: "English" },
+        { title: "Educated", author: "Tara Westover", publisher: "Random House", language: "English" },
+        { title: "Atomic Habits", author: "James Clear", publisher: "Penguin", language: "English" },
+        { title: "The Power of Habit", author: "Charles Duhigg", publisher: "Random House", language: "English" },
+        { title: "Becoming", author: "Michelle Obama", publisher: "Crown", language: "English" }
+    ],
+    "Reference": [
+        { title: "Oxford English Dictionary", author: "Oxford Press", publisher: "Oxford", language: "English" },
+        { title: "Atlas of the World", author: "National Geographic", publisher: "NatGeo", language: "English" },
+        { title: "Encyclopedia Britannica", author: "Britannica", publisher: "Britannica", language: "English" },
+        { title: "Medical Dictionary", author: "Dorland", publisher: "Elsevier", language: "English" },
+        { title: "Field Guide to Birds", author: "John Smith", publisher: "WildLife Press", language: "English" }
+    ]
+};
+
+/* ============================================================
+   LOAD BOOKS BASED ON CATEGORY
+============================================================ */
+const params = new URLSearchParams(window.location.search);
+const category = params.get("category");
+
+const container = document.getElementById("booksContainer");
+const pageTitle = document.getElementById("pageTitle");
+
+let selectedBooks = [];
+
+if (category && books[category]) {
+    pageTitle.textContent = category + " Books";
+    selectedBooks = books[category];
+} else {
+    pageTitle.textContent = "All Books";
+    selectedBooks = [
+        ...books["Fiction"],
+        ...books["Non-fiction"],
+        ...books["Reference"]
+    ];
+}
+
+/* ============================================================
+   DISPLAY BOOKS
+============================================================ */
+selectedBooks.forEach(book => {
+    const card = document.createElement("div");
+    card.className = "col-md-4";
+
+    card.innerHTML = `
+        <div class="book-card">
+            <div class="no-preview">Preview not available</div>
+
+            <h5 class="book-title">${book.title}</h5>
+            <p class="book-info">
+                <strong>Author:</strong> ${book.author}<br>
+                <strong>Publisher:</strong> ${book.publisher}<br>
+                <strong>Language:</strong> ${book.language}<br>
+                <strong>Category:</strong> ${category || "Various"}
+            </p>
+
+            <span class="badge bg-success">Available</span>
+            <hr>
+            <a href="login.html" class="btn btn-outline-primary w-100">Login to Borrow</a>
+        </div>
+    `;
+
+    container.appendChild(card);
+});
+</script>
+
+</body>
+</html>

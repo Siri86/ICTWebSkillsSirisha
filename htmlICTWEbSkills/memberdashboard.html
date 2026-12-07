@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Member Dashboard</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body { background: #f5f5f5; }
+    .box {
+        background: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        margin-top: 40px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="box">
+
+        <h2 class="mb-3">Member Dashboard</h2>
+
+        <div id="alertBox"></div>
+
+        <!-- Simulated session -->
+        <script>
+            // Simulated logged-in user
+            const loggedIn = true;
+
+            const session = {
+                FirstName: "Sirisha",
+                MemberID: 101,
+                LAST_ACTIVITY: Date.now(),
+                EXPIRE_TIME: 900000 // 15 minutes
+            };
+
+            // Simulate session timeout
+            function checkSession() {
+                const now = Date.now();
+                if (now - session.LAST_ACTIVITY > session.EXPIRE_TIME) {
+                    showAlert("Session expired. Please login again.", "danger");
+                    setTimeout(() => {
+                        window.location.href = "login.html";
+                    }, 2000);
+                    return false;
+                }
+                session.LAST_ACTIVITY = now;
+                return true;
+            }
+        </script>
+
+        <div id="dashboardContent"></div>
+
+    </div>
+</div>
+
+<script>
+// Render dashboard
+window.onload = () => {
+    if (!loggedIn) {
+        showAlert("Please login first.", "danger");
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 2000);
+        return;
+    }
+
+    if (!checkSession()) return;
+
+    document.getElementById("dashboardContent").innerHTML = `
+        <div style="padding: 10px; font-size: 20px; font-weight: bold;">
+            Welcome ${session.FirstName} (User ID: ${session.MemberID})
+        </div>
+
+        <p>You are now logged in.</p>
+
+        <a href="borrow.html" class="btn btn-primary mt-3">Borrow Books</a>
+        <a href="manageaccount.html" class="btn btn-secondary mt-3 ms-2">Manage Account</a>
+        <a href="logout.html" class="btn btn-danger mt-3 ms-2">Logout</a>
+    `;
+};
+
+// Alert function
+function showAlert(message, type) {
+    document.getElementById("alertBox").innerHTML =
+        `<div class="alert alert-${type}">${message}</div>`;
+}
+</script>
+
+</body>
+</html>

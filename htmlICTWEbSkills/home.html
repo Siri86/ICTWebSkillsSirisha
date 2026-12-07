@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT WebSkills Library - HTML Version</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- YOUR CUSTOM CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .hero {
+            background: url('images2/Hbg2.jpg') center no-repeat;
+            height: 50vh;
+            display: flex;
+            align-items: bottom;
+            justify-content: center;
+            color: rgb(11, 3, 44);
+            text-shadow: 2px 2px 5px rgb(253, 246, 246);
+        }
+    </style>
+
+    <script>
+        function openPHP() {
+            window.location.href = "home.php";
+        }
+    </script>
+</head>
+
+
+<body>
+<div id="header"></div>
+
+
+<div id="helpContainer"></div>  
+<!-- HEADER (replace with your header HTML) -->
+<!-- <?php require 'header.php'; ?> -->
+
+<main>
+<div class="hero"></div>
+
+<div class="text-center p-4" style="background-color:#f1f4f7;">
+    <h1 class="display-4 fw-bold" style="color:#120a98;">Welcome to the Digital Library</h1>
+    <p class="lead">Search, borrow, and explore thousands of books</p>
+
+    <a href="#browse" class="btn btn-primary btn-lg">Browse / Borrow Books</a>
+</div>
+
+<!-- AUTHORS -->
+<aside class="container mt-4">
+    <h2 class="text-center mb-4">Greatest Authors of All Time</h2>
+    <p>William Shakespeare, Jane Austen, Charles Dickens, Fyodor Dostoevsky, Leo Tolstoy.</p>
+    <p>Austen: Master of 19th-century English literature, famous for Pride and Prejudice.</p>
+    <p>Dickens: Known for Great Expectations and A Tale of Two Cities.</p>
+    <p>Dostoevsky: Explored human psychology in Crime and Punishment.</p>
+    <p>Tolstoy: Author of War and Peace.</p>
+</aside>
+
+<!-- CATEGORIES -->
+<section class="container my-5" id="browse">
+    <h2 class="text-center mb-4">Book Categories</h2>
+
+    <div class="row text-center">
+
+        <div class="col-md-4 mb-3">
+            <div class="p-4 border rounded">
+                <h4>
+                    <a href="category.html?name=Fiction" class="btn btn-primary">
+                        Fiction
+                    </a>
+                </h4>
+                <p>Explore novels and literature classics.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="p-4 border rounded">
+                <h4>
+                    <a href="category.html?name=Non-fiction" class="btn btn-primary">
+                        Non-Fiction
+                    </a>
+                </h4>
+                <p>Textbooks, self-help, encyclopedias, and more.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <div class="p-4 border rounded">
+                <h4>
+                    <a href="category.html?name=Reference" class="btn btn-primary">
+                        Reference
+                    </a>
+                </h4>
+                <p>Dictionaries, atlases, field guides, and more.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+</main>
+
+<!-- FOOTER (replace with your footer HTML) -->
+<!-- <?php require 'footer.php'; ?> -->
+ <div id="footer"></div>
+<script src="helploader.js"></script>
+<script src="script.js"></script>
+<script src="header.js"></script>
+<script src="footer.js"></script>
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="help.js"></script>
+</body>
+</html>

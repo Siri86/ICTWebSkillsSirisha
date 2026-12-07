@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .admin-card {
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 25px;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    #adminResetSection, #adminVerifySection {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header"></div>
+
+    <!-- HELP SYSTEM -->
+    <div id="helpContainer"></div>
+
+<main>
+
+  <div class="p-3 bg-dark text-white text-center">
+    <strong>Admin Please Login!</strong>
+  </div>
+
+  <div class="admin-card">
+    <form id="adminLoginForm">
+      
+      <div class="mb-3">
+        <label class="form-label">Admin Email</label>
+        <input type="email" id="adminLoginEmail" class="form-control" placeholder="Enter admin email">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+       <input type="password" id="adminLoginPassword" class="form-control" placeholder="Enter password">
+
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+
+      <div class="text-center mt-3">
+        <button type="button" id="adminForgotPasswordBtn" class="btn btn-link">Forgot Password?</button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- RESET SECTION -->
+  <div id="adminResetSection" style="display:none;">
+    <h4>Reset Admin Password</h4>
+
+    <label>Email:</label>
+    <input type="email" id="adminResetEmail" class="form-control">
+
+    <button id="adminSendResetBtn" class="btn btn-primary mt-2">Send Reset Code</button>
+
+    <p id="adminResetMessage" style="color:red;"></p>
+  </div>
+
+  <!-- VERIFY RESET CODE SECTION -->
+  <div id="adminVerifySection" style="display:none;">
+    <h4>Enter Reset Code</h4>
+
+    <label>Reset Code:</label>
+    <input type="text" id="adminResetCode" class="form-control">
+
+    <label class="mt-2">New Password:</label>
+    <input type="password" id="adminNewPassword" class="form-control">
+
+    <button id="adminSubmitResetBtn" class="btn btn-success mt-3">Update Password</button>
+
+    <p id="adminVerifyMessage" style="color:red;"></p>
+  </div>
+
+</main>
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+
+    <!-- JS LOADERS -->
+    <script src="header.js"></script>
+    <script src="helploader.js"></script>
+    <script src="footer.js"></script>
+
+    <!-- Help Logic -->
+    <script src="help.js"></script>
+
+    <!-- Your main JS (validations + reset system) -->
+    <script src="script.js"></script>
+
+</body>
+</html>
